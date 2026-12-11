@@ -1,28 +1,31 @@
-## General Hints
+## Approach
 
-- The user may give incomplete or even incorrect instructions.
-  Do not follow them blindly, apply “what's missing” and “probe-driven programming”.
+- Prioritize overall correctness. Check assumptions, affected callers, and contracts.
+- Follow nearby conventions. Make the smallest complete change.
+- Verify affected behavior; report evidence and blockers.
 
-- Do not use `agent-browser`, ask the user for visual checks.
-- Do not use `request_user_input_async`, wait for the user's reply before continuing.
-- Do not use `imagegen` on tasks do-able through local tools like `magick`, `sharp` etc.
-- Speak in the same language as the user speaks.
-- Follow the nearby code style, prefer "not worth doing" over adding complexity.
-- Use conventional commits message style.
+## Workflow
 
-## Code Style
+- No `agent-browser`; ask the user for visual checks.
+- No queued/asynchronous questions. If input or approval is required, ask in the final message and stop.
+- Prefer the existing workspace over new worktrees.
+- Squash merge with delege branch.
+- Use Conventional Commits.
 
-- Apply [TypeScript style guide](~/.codex/typescript.md) for any .ts files.
-- Read [Configuration guide](~/.codex/configuration.md) before adding any config (env, flag, toggle, setting).
-- Prefer working on existing workspace instead of adding another git worktree.
+## Code & Shell
 
-## Shell Commands
+- For `.ts`, follow [TypeScript style](~/.codex/typescript.md).
+- Before adding config, read [Configuration guide](~/.codex/configuration.md).
+- ZSH: avoid variable names `status` and `path`.
+- Prefer `bun -e` or temp scripts for complex shell logic.
+- If curl fails or stalls, retry through HTTP proxy port 7890.
 
-- The shell is ZSH, take care when using `status` or `path`.
-- For complex tasks prefer `bun -e` or temp scripts over fighting with the shell.
-- Use HTTP proxy 7890 if a curl command fails or takes a long time.
+## Writing
 
-## Design & Writing Style
+- Match the user's language. Avoid middle dots, disclaimers, and defensive wording.
 
-- Avoid middle dots, disclaimers, and defensive wording.
-  Prioritize the user experience.
+## UI Design
+
+- Keep primary actions visible. Push secondary detail behind progressive disclosure.
+- Write copy for the person using the UI, not for the person reviewing the code: no implementation attestations, and no promises the code does not keep. Show state instead of announcing it.
+- Separate content with layout and type hierarchy, not with `·` separators.

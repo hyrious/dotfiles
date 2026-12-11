@@ -54,7 +54,7 @@
 ## Refactoring
 
 - Look for nearby codes and files to reuse the pattern.
-  Ask the user before adding a new convention.
+  Avoid duplicate validation and defensive copies without a concrete need.
 
 - Apply ablation study after all changes done.
   Find, simplify or delete redundant codes and tests.
