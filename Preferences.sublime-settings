@@ -2,7 +2,7 @@
   "theme": "Adaptive.sublime-theme",
   "color_scheme": "auto",
   "ignored_packages": ["Vintage"],
-  "font_face": "等距更纱黑体 SC",
+  "font_face": "Sarasa Term SC",
   "mini_diff": "auto",
   "rulers": [80, 100, 120],
   "translate_tabs_to_spaces": true,
@@ -26,6 +26,9 @@
   "font_size": 12,
   "dark_color_scheme": "Mariana.sublime-color-scheme",
   "light_color_scheme": "Breakers.sublime-color-scheme",
+  "file_icon_theme": [
+    "FileIcons (color).sublime-file-icons"
+  ],
   "reload_file_in_background": true,
   "hardware_acceleration": "opengl" // enable this on macOS only
 }
