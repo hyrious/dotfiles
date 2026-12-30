@@ -9,7 +9,7 @@
 - No `agent-browser`; ask the user for visual checks.
 - No queued/asynchronous questions. If input or approval is required, ask in the final message and stop.
 - Prefer the existing workspace over new worktrees.
-- Squash merge with delege branch.
+- Squash merge with delete branch.
 - Use Conventional Commits.
 
 ## Code & Shell
