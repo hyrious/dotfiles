@@ -6,6 +6,7 @@
 - Use `node file.ts` to run scripts (works on Node.js 24+).
 
 - Use plain English and sentence style in comments.
+  Describe intent and behavior. Keep comments in sync with the code.
   Use https://github.com/words/ap-style-title-case in titles.
   If the project rules says using other languages, follow that rules.
 
@@ -14,8 +15,8 @@
   ```
 
 - Prefer the style for better performance. For example:
-  Erasable type notations; `interface` over inline types;
-  stable object shapes; initialized variables, etc.
+  Prefer erasable type syntax, named interfaces for shared object contracts,
+  stable object shapes and initialized variables.
 
   ```ts
   // Bad.
@@ -35,6 +36,26 @@
   const intArray = [0] // PACKED_SMI_ELEMENTS
   ```
 
+- Design types for readability and loose coupling.
+  Model domain concepts directly and reuse existing types when they fit.
+  Fix overly broad types at their source when possible.
+
+  ```ts
+  // When callers already have the full request context.
+  // Bad.
+  function request(ctx: Pick<RequestContext, 'fetcher' | 'signal'>) {}
+  // Good.
+  function request(ctx: RequestContext) {}
+
+  // When both parents extend ActionMetadata.
+  // Bad.
+  interface RuntimeAction extends ActionDefinition, RuntimeActionSummary {}
+  // Good.
+  interface RuntimeAction extends ActionDefinition {
+    execution: ActionExecutionStatus
+  }
+  ```
+
 - Prefer latest Node.js/Web features over legacy methods.
   Prefer `class` over closure for implementing an interface.
   Prefer `private field` over `#field`.
@@ -52,6 +73,9 @@
   ```
 
 ## Refactoring
+
+- Prefer simple, direct code over clever abstractions.
+  A little duplication is fine when it improves readability.
 
 - Look for nearby codes and files to reuse the pattern.
   Avoid duplicate validation and defensive copies without a concrete need.

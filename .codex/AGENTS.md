@@ -22,10 +22,18 @@
 
 ## Writing
 
-- Match the user's language. Avoid middle dots, disclaimers, and defensive wording.
+- Match the user's language.
+- Prefer clear, natural writing with a high signal-to-noise ratio.
+  Write for the reader's needs and level of expertise.
+- Use concrete words and precise statements. Make every sentence earn its place.
 
 ## UI Design
 
-- Keep primary actions visible. Push secondary detail behind progressive disclosure.
-- Write copy for the person using the UI, not for the person reviewing the code: no implementation attestations, and no promises the code does not keep. Show state instead of announcing it.
-- Separate content with layout and type hierarchy, not with `·` separators.
+- Design for a graphical medium. Think in space, alignment, proportion and contrast.
+- Design for usability, visual clarity and visual economy.
+- Let layout, spacing and typography do the work of organizing information.
+  Apply Gestalt principles and visual hierarchy to guide attention.
+- Make common tasks effortless. Use progressive disclosure for secondary details.
+- Write from the user's perspective. Use familiar terms and reflect
+  the actual state and behavior of the product.
+- Review the result and simplify anything that adds effort without adding value.
